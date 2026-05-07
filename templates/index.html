@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Lingua - Professional Translator</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="glass-container">
+      <header>
+        <h1>AI<span>Lingua</span></h1>
+        <p>French to English Translation System</p>
+      </header>
+
+      <div class="translator-card">
+        <div class="input-area">
+          <div class="label-row">
+            <span>French</span>
+            <button id="micBtn" title="Voice Input">
+              <i class="fas fa-microphone"></i>
+            </button>
+          </div>
+          <textarea
+            id="sourceText"
+            placeholder="Type or paste French text..."
+          ></textarea>
+        </div>
+
+        <div class="divider">
+          <button id="swapBtn"><i class="fas fa-exchange-alt"></i></button>
+        </div>
+
+        <div class="input-area">
+          <div class="label-row">
+            <span>English</span>
+            <div class="actions">
+              <button id="copyBtn" title="Copy Text">
+                <i class="fas fa-copy"></i>
+              </button>
+              <button id="speakBtn" title="Listen">
+                <i class="fas fa-volume-up"></i>
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="targetText"
+            readonly
+            placeholder="Translation will appear here..."
+          ></textarea>
+        </div>
+      </div>
+
+      <button id="translateBtn">
+        <span id="btnText">Translate</span>
+        <div id="loader" class="hidden"></div>
+      </button>
+
+      <footer>
+        <p>Powered by AI Lingua Engine v2.0 (2026)</p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
